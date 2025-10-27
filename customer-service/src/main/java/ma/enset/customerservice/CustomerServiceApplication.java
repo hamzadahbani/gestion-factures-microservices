@@ -6,6 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.data.rest.core.config.RepositoryRestConfiguration;
 
 @SpringBootApplication
 public class CustomerServiceApplication {
@@ -15,7 +16,8 @@ public class CustomerServiceApplication {
 	}
 
 	@Bean
-	CommandLineRunner commandLineRunner(CustomerRepository customerRepository) {
+	CommandLineRunner commandLineRunner(CustomerRepository customerRepository, RepositoryRestConfiguration repositoryRestConfiguration) {
+		repositoryRestConfiguration.exposeIdsFor(Customer.class);
 		return args -> {
 			customerRepository.save(Customer.builder().name("hamid").email("hamid@mail.com").build());
 			customerRepository.save(Customer.builder().name("hamza").email("hamza@mail.com").build());
